@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zomato Tiffin – Ghar Ka Khana at Your Doorstep</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-z">zomato</span>
+      <span class="logo-badge">tiffin</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#vendors">For Vendors</a></li>
+      <li><a href="nutri.html" class="nav-cta-link">NutriTiffin</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openModal('login')">Log In</button>
+      <button class="btn-primary" onclick="openModal('signup')">Get Started</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🏠 India's #1 Tiffin Network</div>
+    <h1 class="hero-title">
+      <span class="highlight">Ghar Ka Khana</span><br/>at Your Doorstep
+    </h1>
+    <p class="hero-sub">Fresh, hygienic, home-cooked tiffins from trusted local cooks — delivered daily. Subscribe, customize, cancel anytime.</p>
+    <div class="hero-search">
+      <input type="text" id="locationInput" placeholder="🔍  Enter your area or locality..." />
+      <button class="btn-primary" onclick="handleSearch()">Find Tiffins</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>2M+</strong><span>Tiffin Vendors</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>32M+</strong><span>Happy Users</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>₹60</strong><span>Avg per Meal</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="tiffin-box-anim">
+      <div class="tiffin-lid"></div>
+      <div class="tiffin-body">
+        <div class="food-item">🍛</div>
+        <div class="food-item">🫓</div>
+        <div class="food-item">🥗</div>
+      </div>
+    </div>
+    <div class="floating-tags">
+      <div class="tag tag1">🌿 Vegan</div>
+      <div class="tag tag2">💪 High Protein</div>
+      <div class="tag tag3">🧘 Keto</div>
+      <div class="tag tag4">🌾 Diabetic</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS STRIP -->
+<section class="solutions-strip">
+  <div class="strip-title">Our Features</div>
+  <div class="strip-items">
+    <div class="strip-item" onclick="window.location='nutri.html'">
+      <span class="strip-icon">🥗</span>
+      <span>NutriTiffin</span>
+    </div>
+    <div class="strip-item" onclick="window.location='cancel.html'">
+      <span class="strip-icon">🔄</span>
+      <span>Easy Cancel</span>
+    </div>
+    <div class="strip-item" onclick="window.location='vendors.html'">
+      <span class="strip-icon">🤖</span>
+      <span>VendorVision AI</span>
+    </div>
+    <div class="strip-item" onclick="window.location='logistics.html'">
+      <span class="strip-icon">🚚</span>
+      <span>Smart Logistics</span>
+    </div>
+    <div class="strip-item" onclick="window.location='kitchen.html'">
+      <span class="strip-icon">👨‍🍳</span>
+      <span>Cloud Kitchen</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>From subscription to your plate in 3 simple steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📍</div>
+        <h3>Set Your Location</h3>
+        <p>Enter your address to discover verified tiffin vendors near you — home cooks, small kitchens, and cloud kitchens.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🥗</div>
+        <h3>Personalize Your Plan</h3>
+        <p>Choose your dietary goal — weight loss, muscle gain, diabetic, vegan — and let NutriTiffin suggest the perfect menu.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🛵</div>
+        <h3>Get It Delivered</h3>
+        <p>Your hot, fresh tiffin arrives in insulated packaging. Track real-time. Cancel or skip any day — no guilt, no waste.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="section bg-light" id="plans">
+  <div class="container">
+    <div class="section-header">
+      <h2>Choose Your Plan</h2>
+      <p>Flexible subscriptions for every lifestyle</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-label">Starter</div>
+        <div class="plan-price">₹60<span>/meal</span></div>
+        <div class="plan-duration">Pay per meal</div>
+        <ul class="plan-features">
+          <li>✅ No subscription lock-in</li>
+          <li>✅ Order as you go</li>
+          <li>✅ Standard menu</li>
+          <li>❌ No customization</li>
+          <li>❌ No priority delivery</li>
+        </ul>
+        <button class="btn-outline" onclick="openModal('signup')">Get Started</button>
+      </div>
+      <div class="plan-card plan-popular">
+        <div class="plan-badge">⭐ Most Popular</div>
+        <div class="plan-label">Monthly</div>
+        <div class="plan-price">₹45<span>/meal</span></div>
+        <div class="plan-duration">30 meals · ₹1,350/mo</div>
+        <ul class="plan-features">
+          <li>✅ Save 25% vs per-meal</li>
+          <li>✅ NutriTiffin personalization</li>
+          <li>✅ Pause or skip days</li>
+          <li>✅ Priority delivery slots</li>
+          <li>✅ Free cancellation (12hr notice)</li>
+        </ul>
+        <button class="btn-primary" onclick="openModal('signup')">Subscribe Now</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-label">Corporate</div>
+        <div class="plan-price">₹38<span>/meal</span></div>
+        <div class="plan-duration">Bulk · 50+ orders/day</div>
+        <ul class="plan-features">
+          <li>✅ Bulk office orders</li>
+          <li>✅ Customizable menus</li>
+          <li>✅ Dedicated account manager</li>
+          <li>✅ On-site delivery tracking</li>
+          <li>✅ Invoice & GST support</li>
+        </ul>
+        <button class="btn-outline" onclick="openModal('contact')">Contact Us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENDOR CTA -->
+<section class="section vendor-cta-section" id="vendors">
+  <div class="container">
+    <div class="vendor-cta-grid">
+      <div class="vendor-cta-text">
+        <div class="section-badge">For Vendors</div>
+        <h2>Grow Your Tiffin Business with Zomato</h2>
+        <p>Whether you're a home cook or a small kitchen, our platform gives you the tools to reach thousands of customers, manage orders, and grow your revenue.</p>
+        <ul class="vendor-perks">
+          <li>🛒 <strong>Hyperpure</strong> — Fresh raw materials at your doorstep</li>
+          <li>🤖 <strong>VendorVision AI</strong> — Data-driven menu & revenue insights</li>
+          <li>📦 <strong>Eco Packaging</strong> — Sustainable one-time-use tiffin boxes</li>
+          <li>🏆 <strong>Milestone Awards</strong> — Rising Star, Customer Favorite & more</li>
+        </ul>
+        <button class="btn-primary" onclick="window.location='vendors.html'">Join as Vendor →</button>
+      </div>
+      <div class="vendor-cta-cards">
+        <div class="mini-card">
+          <div class="mini-card-icon">⭐</div>
+          <div class="mini-card-label">Rising Star Vendor</div>
+          <div class="mini-card-sub">500 orders in 3 months</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">❤️</div>
+          <div class="mini-card-label">Customer Favorite</div>
+          <div class="mini-card-sub">4.5+ rating for 6 months</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">👑</div>
+          <div class="mini-card-label">Elite Vendor</div>
+          <div class="mini-card-sub">10,000 successful orders</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <h2>What People Are Saying</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Finally a tiffin service that understands my keto diet. The NutriTiffin feature matched me with the perfect vendor!"</p>
+        <div class="testimonial-author">— Sneha S., Corporate Professional, Mumbai</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"I can cancel a day's meal without losing money. The refund system is so fair. Love the Last-Minute Deals section too!"</p>
+        <div class="testimonial-author">— Rohit G., Student, Delhi NCR</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"As a home cook, Zomato helped me go from 30 orders/day to 150 in just 2 months. The VendorVision chatbot is gold."</p>
+        <div class="testimonial-author">— Meena D., Home Cook, Bengaluru</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-z">zomato</span><span class="logo-badge">tiffin</span></div>
+      <p>Better Food for More People.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Product</h4>
+      <a href="nutri.html">NutriTiffin</a>
+      <a href="cancel.html">Easy Cancellation</a>
+      <a href="vendors.html">VendorVision</a>
+      <a href="kitchen.html">Cloud Kitchen</a>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Zomato Tiffin · Built by Team Stratellers, IIT (BHU) Varanasi</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriTiffin – Personalized Meals | Zomato Tiffin</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="nutri.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-z">zomato</span><span class="logo-badge">tiffin</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cancel.html">Easy Cancel</a></li>
+      <li><a href="vendors.html">For Vendors</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="nutri-hero">
+  <div class="container">
+    <div class="section-badge">🥗 NutriTiffin</div>
+    <h1 class="hero-title"><span class="highlight">Personalized</span> Meals<br/>for Your Health Goals</h1>
+    <p class="hero-sub">Enter your details and let our nutritionist-approved system find the perfect tiffin for you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="nutri-grid">
+      <!-- Step 1: Goal -->
+      <div class="nutri-step-card active" id="step1">
+        <div class="step-header"><span class="step-badge">Step 1</span><h3>Choose Your Goal</h3></div>
+        <div class="goal-options">
+          <label class="goal-option"><input type="radio" name="goal" value="lose-weight"/><span class="goal-icon">⚖️</span><span>Lose Weight</span></label>
+          <label class="goal-option"><input type="radio" name="goal" value="gain-muscle"/><span class="goal-icon">💪</span><span>Gain Muscle</span></label>
+          <label class="goal-option"><input type="radio" name="goal" value="diabetic"/><span class="goal-icon">🩺</span><span>Diabetic Diet</span></label>
+          <label class="goal-option"><input type="radio" name="goal" value="vegan"/><span class="goal-icon">🌱</span><span>Vegan</span></label>
+          <label class="goal-option"><input type="radio" name="goal" value="healthy" checked/><span class="goal-icon">🏥</span><span>Just Eat Healthy</span></label>
+        </div>
+      </div>
+
+      <!-- Step 2: BMI -->
+      <div class="nutri-step-card" id="step2">
+        <div class="step-header"><span class="step-badge">Step 2</span><h3>Enter Your Details</h3></div>
+        <div class="bmi-form">
+          <div class="bmi-row">
+            <div class="form-group">
+              <label>Height (cm)</label>
+              <input type="number" id="height" placeholder="170" min="100" max="250"/>
+            </div>
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input type="number" id="weight" placeholder="70" min="30" max="200"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="gender-btns">
+              <button class="gender-btn active" onclick="selectGender(this,'male')">♂ Male</button>
+              <button class="gender-btn" onclick="selectGender(this,'female')">♀ Female</button>
+              <button class="gender-btn" onclick="selectGender(this,'other')">⚧ Other</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="age" placeholder="25" min="16" max="100"/>
+          </div>
+          <button class="btn-primary" onclick="calculateBMI()">Get My Meal Plan →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Result -->
+      <div class="nutri-step-card result-card" id="step3">
+        <div class="step-header"><span class="step-badge">Step 3</span><h3>Your Personalized Plan</h3></div>
+        <div id="bmiResult">
+          <div class="placeholder-result">
+            <div class="placeholder-icon">🍱</div>
+            <p>Complete steps 1 & 2 to see your personalized tiffin plan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diet Type Cards -->
+    <div class="section-header" style="margin-top:80px">
+      <h2>Browse by Diet Type</h2>
+      <p>Curated by certified nutritionists</p>
+    </div>
+    <div class="diet-grid">
+      <div class="diet-card" style="--accent:#4caf50">
+        <div class="diet-emoji">🥗</div>
+        <h4>Balanced Thali</h4>
+        <p>Dal, sabzi, roti, rice, salad — the complete Indian meal.</p>
+        <div class="diet-cal">~600 kcal/meal</div>
+        <div class="diet-price">₹65/meal</div>
+      </div>
+      <div class="diet-card" style="--accent:#ff5722">
+        <div class="diet-emoji">🥩</div>
+        <h4>High Protein</h4>
+        <p>Paneer, eggs, pulses — for muscle building and repair.</p>
+        <div class="diet-cal">~700 kcal/meal</div>
+        <div class="diet-price">₹80/meal</div>
+      </div>
+      <div class="diet-card" style="--accent:#9c27b0">
+        <div class="diet-emoji">🌱</div>
+        <h4>Vegan</h4>
+        <p>100% plant-based. Tofu, legumes, greens, millets.</p>
+        <div class="diet-cal">~500 kcal/meal</div>
+        <div class="diet-price">₹70/meal</div>
+      </div>
+      <div class="diet-card" style="--accent:#2196f3">
+        <div class="diet-emoji">🥦</div>
+        <h4>Keto</h4>
+        <p>Low carb, high fat — avocado, paneer, nuts, greens.</p>
+        <div class="diet-cal">~450 kcal/meal</div>
+        <div class="diet-price">₹90/meal</div>
+      </div>
+      <div class="diet-card" style="--accent:#ff9800">
+        <div class="diet-emoji">🩺</div>
+        <h4>Diabetic Friendly</h4>
+        <p>Low GI foods — millets, bitter gourd, moong dal.</p>
+        <div class="diet-cal">~400 kcal/meal</div>
+        <div class="diet-price">₹68/meal</div>
+      </div>
+      <div class="diet-card" style="--accent:#e91e63">
+        <div class="diet-emoji">🌾</div>
+        <h4>Gluten Free</h4>
+        <p>Rice, jowar, bajra — no wheat, no worry.</p>
+        <div class="diet-cal">~520 kcal/meal</div>
+        <div class="diet-price">₹75/meal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+function selectGender(btn, val) {
+  document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

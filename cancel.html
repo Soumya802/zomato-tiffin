@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Easy Cancellation | Zomato Tiffin</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    .cancel-hero { background: linear-gradient(135deg,#fff9f9,#ffeaea); padding:120px 24px 60px; text-align:center; }
+    .cancel-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; max-width:900px; margin:0 auto; }
+    .cancel-card { background:white; border-radius:var(--radius); padding:36px; border:2px solid var(--border); }
+    .cancel-card h3 { font-size:1.3rem; font-weight:700; margin-bottom:24px; }
+    .slider-wrap { margin:24px 0; }
+    .slider-wrap label { display:flex; justify-content:space-between; font-weight:600; font-size:0.9rem; margin-bottom:10px; }
+    input[type=range] { width:100%; accent-color:var(--red); }
+    .hours-display { text-align:center; font-size:2rem; font-weight:900; color:var(--red); margin:12px 0; font-family:var(--font-display); }
+    .refund-card { text-align:center; padding:24px; background:var(--red-light); border-radius:14px; margin-top:16px; }
+    .refund-pct { font-size:3rem; font-weight:900; color:var(--red); font-family:var(--font-display); }
+    .refund-msg { font-weight:600; margin-top:8px; }
+    .ngo-note { background:#e8f5e9; color:#388e3c; border-radius:10px; padding:12px; margin-top:12px; font-size:0.88rem; font-weight:600; }
+    .flow-diagram { display:flex; flex-direction:column; gap:0; }
+    .flow-node { background:white; border:2px solid var(--border); border-radius:12px; padding:16px 20px; font-weight:600; font-size:0.9rem; text-align:center; position:relative; }
+    .flow-node.red { border-color:var(--red); background:var(--red-light); color:var(--red); }
+    .flow-node.green { border-color:#4caf50; background:#e8f5e9; color:#388e3c; }
+    .flow-node.blue { border-color:#2196f3; background:#e3f2fd; color:#1565c0; }
+    .flow-arrow { text-align:center; font-size:1.2rem; color:var(--grey); padding:4px 0; }
+    .flow-split { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:768px){.cancel-grid{grid-template-columns:1fr;} .flow-split{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-z">zomato</span><span class="logo-badge">tiffin</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nutri.html">NutriTiffin</a></li>
+      <li><a href="vendors.html">For Vendors</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="cancel-hero">
+  <div class="container">
+    <div class="section-badge">🔄 Easy Meal Cancellation</div>
+    <h1 class="hero-title">Cancel Without <span class="highlight">Guilt or Waste</span></h1>
+    <p class="hero-sub">Fair refunds based on how early you cancel. Unsold meals go to NGOs — nothing is wasted.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cancel-grid">
+      <div class="cancel-card">
+        <h3>⏱️ Calculate Your Refund</h3>
+        <div class="slider-wrap">
+          <label><span>Hours before delivery</span><span id="hoursVal">6 hrs</span></label>
+          <input type="range" id="hoursLeft" min="0" max="24" value="6" oninput="updateSlider(this.value)"/>
+        </div>
+        <div class="hours-display" id="hoursDisplay">6 hrs before</div>
+        <button class="btn-primary" style="width:100%;padding:14px" onclick="calculateRefund()">Calculate Refund</button>
+        <div id="refundResult" style="margin-top:16px"></div>
+      </div>
+
+      <div class="cancel-card">
+        <h3>📋 Cancellation Flow</h3>
+        <div class="flow-diagram">
+          <div class="flow-node red">User Cancels Meal</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-split">
+            <div>
+              <div class="flow-node green">✅ 12+ hrs ahead</div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node green">100% Wallet Refund</div>
+            </div>
+            <div>
+              <div class="flow-node blue">⏰ &lt;12 hrs</div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-node blue">Listed as Last-Minute Deal</div>
+            </div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-split">
+            <div class="flow-node green">If Sold → Partial Refund</div>
+            <div class="flow-node" style="border-color:#ff9800;background:#fff3e0;color:#e65100">If Not Sold → Donated to NGO 🙏</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits -->
+    <div class="section-header" style="margin-top:80px"><h2>Why It Works for Everyone</h2></div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-icon">👤</div><h3>For Customers</h3><p>Adjust plans freely without financial penalty. Life is unpredictable — your tiffin subscription shouldn't punish you.</p></div>
+      <div class="step-card"><div class="step-icon">🏪</div><h3>For Vendors</h3><p>Last-Minute Deals section turns cancellations into revenue opportunities. No more food going to waste.</p></div>
+      <div class="step-card"><div class="step-icon">🌍</div><h3>For Society</h3><p>Unsold meals are donated to Zomato Feeding India NGO partners. Every cancelled meal feeds someone in need.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+function updateSlider(val) {
+  document.getElementById('hoursVal').textContent = val + ' hrs';
+  document.getElementById('hoursDisplay').textContent = val + ' hrs before delivery';
+}
+</script>
+</body>
+</html>

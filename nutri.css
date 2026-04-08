@@ -1,0 +1,101 @@
+/* nutri.css */
+.nutri-hero {
+  background: linear-gradient(135deg, #fff9f9 0%, #ffeaea 100%);
+  padding: 120px 24px 60px;
+  text-align: center;
+}
+.nutri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.nutri-step-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px;
+  border: 2px solid var(--border);
+  transition: border-color 0.3s;
+}
+.nutri-step-card.active, .nutri-step-card:focus-within { border-color: var(--red); }
+.step-header { margin-bottom: 24px; }
+.step-badge {
+  display: inline-block;
+  background: var(--red); color: white;
+  border-radius: 20px; padding: 3px 12px;
+  font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.step-header h3 { font-size: 1.2rem; font-weight: 700; }
+.goal-options { display: flex; flex-direction: column; gap: 10px; }
+.goal-option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 10px;
+  border: 1.5px solid var(--border);
+  cursor: pointer; transition: all 0.2s;
+  font-weight: 500;
+}
+.goal-option:hover { border-color: var(--red); background: var(--red-light); }
+.goal-option input { display: none; }
+.goal-option input:checked + .goal-icon + span { color: var(--red); font-weight: 700; }
+.goal-option:has(input:checked) { border-color: var(--red); background: var(--red-light); }
+.goal-icon { font-size: 1.3rem; }
+
+.bmi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bmi-form .form-group { margin-bottom: 16px; }
+.bmi-form .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.88rem; }
+.bmi-form .form-group input {
+  width: 100%; padding: 12px; border: 1.5px solid var(--border);
+  border-radius: 10px; font-family: var(--font); font-size: 0.95rem; outline: none;
+}
+.bmi-form .form-group input:focus { border-color: var(--red); }
+.bmi-form .btn-primary { width: 100%; padding: 14px; }
+.gender-btns { display: flex; gap: 8px; }
+.gender-btn {
+  flex: 1; padding: 10px; border: 1.5px solid var(--border);
+  border-radius: 10px; background: white; cursor: pointer;
+  font-family: var(--font); font-weight: 600; font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.gender-btn.active { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+.result-card { min-height: 300px; }
+.placeholder-result { text-align: center; padding: 40px 20px; color: var(--grey); }
+.placeholder-icon { font-size: 3rem; margin-bottom: 12px; }
+.bmi-result-card { text-align: center; }
+.bmi-score { font-size: 1.6rem; font-weight: 700; margin-bottom: 16px; }
+.bmi-cat { font-size: 1rem; color: var(--grey); font-weight: 500; }
+.bmi-result-card h4 { font-size: 1rem; margin-bottom: 14px; color: var(--grey); }
+.suggestion-list { display: flex; flex-direction: column; gap: 8px; }
+.suggestion-item {
+  background: var(--red-light); color: var(--red);
+  border-radius: 8px; padding: 10px 16px;
+  font-weight: 600; font-size: 0.9rem; text-align: left;
+}
+
+.diet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.diet-card {
+  background: white; border-radius: var(--radius);
+  padding: 28px; border: 2px solid var(--border);
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.diet-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--accent, var(--red));
+}
+.diet-card:hover { border-color: var(--accent, var(--red)); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.diet-emoji { font-size: 2.4rem; margin-bottom: 12px; }
+.diet-card h4 { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+.diet-card p { color: var(--grey); font-size: 0.88rem; line-height: 1.5; margin-bottom: 12px; }
+.diet-cal { font-size: 0.8rem; color: var(--grey); margin-bottom: 4px; }
+.diet-price { font-weight: 700; color: var(--red); font-size: 1rem; }
+
+@media (max-width: 768px) {
+  .nutri-grid { grid-template-columns: 1fr; }
+  .diet-grid { grid-template-columns: 1fr 1fr; }
+  .bmi-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .diet-grid { grid-template-columns: 1fr; }
+}

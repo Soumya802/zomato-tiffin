@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VendorVision – Vendor Dashboard | Zomato Tiffin</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    .vendor-hero{background:linear-gradient(135deg,#1a1a1a,#2d1414);color:white;padding:120px 24px 60px;text-align:center;}
+    .vendor-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:900;margin:16px 0;}
+    .vendor-hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;max-width:600px;margin:0 auto 32px;}
+    .dashboard{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin:0 auto;}
+    .dash-card{background:white;border-radius:var(--radius);padding:28px;border:1.5px solid var(--border);}
+    .dash-card h3{font-size:1.05rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+    .stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px;}
+    .kpi{background:var(--light-grey);border-radius:12px;padding:16px 20px;}
+    .kpi-val{font-size:1.8rem;font-weight:900;color:var(--dark);font-family:var(--font-display);}
+    .kpi-label{font-size:0.78rem;color:var(--grey);margin-top:2px;}
+    .kpi.green .kpi-val{color:#388e3c;}
+    .kpi.red .kpi-val{color:var(--red);}
+    canvas{width:100%!important;border-radius:10px;}
+    /* Chat */
+    .chat-wrap{background:var(--light-grey);border-radius:14px;overflow:hidden;}
+    .chat-messages{height:260px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
+    .msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:0.88rem;line-height:1.5;}
+    .msg.bot{background:white;align-self:flex-start;border:1px solid var(--border);}
+    .msg.user{background:var(--red);color:white;align-self:flex-end;}
+    .chat-input-row{display:flex;gap:8px;padding:12px;}
+    .chat-input-row input{flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);outline:none;}
+    .chat-input-row input:focus{border-color:var(--red);}
+    .chat-input-row button{padding:10px 18px;border-radius:10px;}
+    /* Milestones */
+    .milestone-row{display:flex;gap:12px;}
+    .milestone{flex:1;border-radius:12px;padding:16px;text-align:center;border:2px solid var(--border);}
+    .milestone.earned{border-color:#ffd700;background:#fffde7;}
+    .milestone-icon{font-size:2rem;margin-bottom:6px;}
+    .milestone-title{font-weight:700;font-size:0.85rem;}
+    .milestone-sub{font-size:0.75rem;color:var(--grey);margin-top:4px;}
+    /* Quick tips */
+    .tips-list{display:flex;flex-direction:column;gap:10px;}
+    .tip-item{background:var(--red-light);border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:12px 16px;font-size:0.88rem;}
+    @media(max-width:768px){.dashboard{grid-template-columns:1fr;}.stat-row{grid-template-columns:1fr 1fr;}.milestone-row{flex-direction:column;}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-z">zomato</span><span class="logo-badge">tiffin</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="nutri.html">NutriTiffin</a></li>
+      <li><a href="cancel.html">Easy Cancel</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-primary" onclick="openModal('signup')">Join as Vendor</button>
+    </div>
+  </div>
+</nav>
+
+<section class="vendor-hero">
+  <div class="section-badge" style="background:rgba(255,255,255,0.1);color:white;">🤖 VendorVision AI</div>
+  <h1>Your Business,<br/><span style="color:var(--red)">Supercharged by AI</span></h1>
+  <p>Revenue insights, menu optimization, customer feedback analysis — all in one dashboard. Ask our AI chatbot anything.</p>
+  <button class="btn-primary" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">View Dashboard →</button>
+</section>
+
+<section class="section" id="dashboard">
+  <div class="container">
+    <div class="dashboard">
+      <!-- KPIs -->
+      <div class="dash-card">
+        <h3>📊 This Week's Performance</h3>
+        <div class="stat-row">
+          <div class="kpi green"><div class="kpi-val">₹1.2L</div><div class="kpi-label">Weekly Revenue</div></div>
+          <div class="kpi"><div class="kpi-val">847</div><div class="kpi-label">Orders Delivered</div></div>
+          <div class="kpi green"><div class="kpi-val">4.7 ⭐</div><div class="kpi-label">Avg Rating</div></div>
+          <div class="kpi red"><div class="kpi-val">3.2%</div><div class="kpi-label">Cancellation Rate</div></div>
+        </div>
+        <canvas id="revenueChart" width="400" height="180"></canvas>
+      </div>
+
+      <!-- AI Chatbot -->
+      <div class="dash-card">
+        <h3>🤖 VendorVision AI Chat</h3>
+        <div class="chat-wrap">
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">👋 Hi! I'm ZomMate, your AI business assistant. Ask me anything — menu ideas, revenue insights, feedback analysis!</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ask about your revenue, menu, customers..." onkeydown="if(event.key==='Enter')sendChat()"/>
+            <button class="btn-primary" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestones -->
+      <div class="dash-card">
+        <h3>🏆 Milestone Awards</h3>
+        <div class="milestone-row">
+          <div class="milestone earned">
+            <div class="milestone-icon">⭐</div>
+            <div class="milestone-title">Rising Star</div>
+            <div class="milestone-sub">500 orders ✅</div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-icon">❤️</div>
+            <div class="milestone-title">Cust. Favorite</div>
+            <div class="milestone-sub">4.5+ for 6mo</div>
+          </div>
+          <div class="milestone">
+            <div class="milestone-icon">👑</div>
+            <div class="milestone-title">Elite Vendor</div>
+            <div class="milestone-sub">10K orders</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;background:var(--light-grey);border-radius:10px;padding:14px">
+          <div style="font-size:0.85rem;font-weight:600;margin-bottom:8px">Progress to Customer Favorite</div>
+          <div style="background:#e0e0e0;border-radius:20px;height:8px;overflow:hidden">
+            <div style="background:var(--red);width:72%;height:100%;border-radius:20px"></div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--grey);margin-top:6px">4.3 avg rating · 1.3 months to go</div>
+        </div>
+      </div>
+
+      <!-- AI Tips -->
+      <div class="dash-card">
+        <h3>💡 AI Recommendations</h3>
+        <div class="tips-list">
+          <div class="tip-item">📈 Your <strong>Saturday orders</strong> are 40% higher — consider adding a weekend special menu.</div>
+          <div class="tip-item">🥗 Customer feedback shows demand for <strong>high-protein options</strong>. Add paneer bhurji to boost rating.</div>
+          <div class="tip-item">⏰ 68% of your cancellations happen within 2 hrs — send a <strong>reminder notification</strong> at 14hr mark.</div>
+          <div class="tip-item">💰 Raising price by <strong>₹5–8/meal</strong> won't affect retention based on your customer elasticity data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal & Toast -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+const botReplies = {
+  default: [
+    "Based on your data, your peak order time is 11AM–1PM. Consider adding a lunch special! 🍱",
+    "Your customer retention rate is 78% — industry average is 65%. Great job! Keep it up.",
+    "I noticed 3 customers complained about cold food this week. Try insulated tiffin boxes from our Hyperpure store.",
+    "Your most popular item is Dal Makhani. Consider creating a 'Dal Special' weekly plan.",
+    "Revenue tip: Vendors offering subscription plans earn 42% more than per-meal sellers."
+  ],
+  revenue: ["Your weekly revenue grew 18% vs last week! Best performing day: Saturday with ₹24,500."],
+  menu: ["Based on feedback, try adding Millet Khichdi and Greek Salad Bowl — high demand in your area."],
+  cancel: ["Your cancellation rate is 3.2%. Industry avg is 5.8%. You're doing great! The 12hr advance notice is helping."],
+  rating: ["4.7/5 is excellent! Top complaint: meal variety. Try rotating your menu weekly to prevent boredom."]
+};
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msgs = document.getElementById('chatMessages');
+  const text = input.value.trim();
+  if (!text) return;
+  msgs.innerHTML += `<div class="msg user">${text}</div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const lower = text.toLowerCase();
+    let reply;
+    if (lower.includes('revenue') || lower.includes('money') || lower.includes('earn')) reply = botReplies.revenue[0];
+    else if (lower.includes('menu') || lower.includes('food') || lower.includes('dish')) reply = botReplies.menu[0];
+    else if (lower.includes('cancel')) reply = botReplies.cancel[0];
+    else if (lower.includes('rating') || lower.includes('review')) reply = botReplies.rating[0];
+    else reply = botReplies.default[Math.floor(Math.random() * botReplies.default.length)];
+    msgs.innerHTML += `<div class="msg bot">🤖 ${reply}</div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 700);
+}
+</script>
+</body>
+</html>
